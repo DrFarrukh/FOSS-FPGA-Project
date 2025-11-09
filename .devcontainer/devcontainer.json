@@ -1,0 +1,25 @@
+{
+	"name": "FOSS FPGA Environment",
+	"image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+	
+	// This command now downloads the complete, pre-compiled tool suite
+	"postCreateCommand": "sudo apt-get update && sudo apt-get install -y wget && wget https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2024-05-19/oss-cad-suite-linux-x64-20240519.tgz && sudo tar -xvf oss-cad-suite-linux-x64-20240519.tgz -C /usr/local --strip-components=1 && rm oss-cad-suite-linux-x64-20240519.tgz",
+
+	// This gives the container access to your USB devices for flashing
+	"runArgs": [
+		"--privileged",
+		"-v", "/dev/bus/usb:/dev/bus/usb"
+	],
+
+	// This auto-installs the Verilog extension
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"m-ab-s.verilog-hdl"
+			]
+		}
+	},
+
+	// This runs the container as 'root' so the command can write to /usr/local
+	"remoteUser": "root"
+}
